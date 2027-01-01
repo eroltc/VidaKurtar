@@ -1,0 +1,13 @@
+import {chromium} from '/workspace/pw/node_modules/playwright-core/index.mjs';
+import {mockFb} from './mockfb.mjs';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const ctx=await b.newContext({viewport:{width:412,height:915},deviceScaleFactor:2,isMobile:true,hasTouch:true});
+await ctx.route(u=>new URL(u).hostname!=='127.0.0.1',r=>r.abort());const p=await ctx.newPage();await mockFb(p,{});
+await p.addInitScript(()=>{window.HK_LIVE={base:'http://127.0.0.1:27310'};localStorage.setItem('vidakurtar_save_v3',JSON.stringify({uid:'u352c',name:'A',lv:20,level:20,set:{sound:false,music:false,vib:false}}))});
+await p.goto('http://127.0.0.1:27309/index.html');await p.waitForTimeout(6000);
+await p.evaluate(()=>document.querySelector('#bPlay').click());await p.waitForTimeout(2500);
+const cdp=await ctx.newCDPSession(p);await cdp.send('Performance.enable');await cdp.send('Emulation.setCPUThrottlingRate',{rate:6});
+const met=async()=>Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value]));
+const a=await met();await p.waitForTimeout(3000);const z=await met();console.log('map style',z.RecalcStyleCount-a.RecalcStyleCount,'taskMs',Math.round((z.TaskDuration-a.TaskDuration)*1000),'script',Math.round((z.ScriptDuration-a.ScriptDuration)*1000));
+console.log(await p.evaluate(()=>[document.body.className,document.getAnimations().filter(a=>a.playState==='running').map(a=>(a.animationName||'T')+'@'+(a.effect.target.id||a.effect.target.className)).join(' | ')]));
+await b.close();

@@ -1,0 +1,12 @@
+import {chromium} from '/workspace/node_modules/playwright-core/index.mjs';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await b.newPage({viewport:{width:400,height:889},deviceScaleFactor:2});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+const db=[{name:'Kaplan34',score:15200,uid:'x1'},{name:'Mavi',score:900,uid:'x2'}];
+await p.route('https://mock.lb/**',async r=>{const u=new URL(r.request().url());if(u.pathname==='/top')return r.fulfill({body:JSON.stringify(db.slice().sort((a,b)=>b.score-a.score)),contentType:'application/json'});const j=JSON.parse(r.request().postData());db.push({name:j.name,score:j.score,uid:j.uid});r.fulfill({body:'ok'})});
+await p.route('**/lb-config.js',r=>r.fulfill({body:"window.VK_LB={provider:'rest',url:'https://mock.lb'}",contentType:'text/javascript'}));
+await p.goto('file:///workspace/vida-kurtar/www/index.html');await p.evaluate(()=>localStorage.setItem('vidakurtar_save_v3',JSON.stringify({name:'Erol'})));await p.reload();await p.waitForTimeout(800);
+await p.evaluate(()=>__VK.startGame());await p.waitForTimeout(3000);
+await p.evaluate(()=>{const G=__VK.G;G.score=1234;G.wall=performance.now()-60000;__VK.gameOver('Tepsi Doldu!')});await p.waitForTimeout(1500);await p.screenshot({path:'v12-over.png'});
+await p.evaluate(()=>__VK.menu());await p.waitForTimeout(500);await p.screenshot({path:'v12-menu.png'});
+await p.click('#mLevels',{force:true});await p.waitForTimeout(1200);await p.screenshot({path:'v12-rank.png'});
+console.log(await p.textContent('#myRank'),JSON.stringify(db),errs);await b.close();

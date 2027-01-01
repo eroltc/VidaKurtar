@@ -1,0 +1,104 @@
+/* 3.1.0 Online + duel */
+#galCount.onl{background:linear-gradient(#7dff6a,#27b51a);border-color:#0f4a06;color:#0b3304}
+#galCount.onl::before{content:'';display:inline-block;width:18px;height:18px;border-radius:50%;background:#fff;margin:0 8px 3px 0;vertical-align:middle;box-shadow:0 0 8px #fff}
+.ol3 .rk3bg{background-image:url(media/rank3/online3_bg.webp)}
+.olinfo{pointer-events:none;font:800 44px/1 Baloo,sans-serif;color:#fff}
+.olinfo:not(.on){color:#0c1530}
+#olList{position:absolute;left:149px;top:541px;width:785px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-y}
+#olList::-webkit-scrollbar{display:none}
+#olRows{position:relative;width:785px}
+.olrow{cursor:pointer}.olrow.busy{filter:saturate(.55) brightness(.85)}
+.oldot{left:56px;top:56px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c9ffb5,#38d61f 55%,#167a08);box-shadow:0 0 14px #4cff2e,0 3px 0 #050b1c;animation:olPulse 1.6s ease-in-out infinite}
+.oldot.b{background:radial-gradient(circle at 35% 35%,#ffe2a8,#ff9f1a 55%,#9a4a00);box-shadow:0 0 12px #ffad33,0 3px 0 #050b1c;animation:none}
+@keyframes olPulse{50%{transform:scale(.82);opacity:.75}}
+.olnm{width:260px!important}
+.olbtn{position:absolute;right:22px;top:26px;height:96px;width:230px;pointer-events:auto!important;border:0;outline:none;cursor:pointer;border-radius:28px;display:flex;align-items:center;justify-content:center;gap:8px;
+ font:400 40px/1 Luckiest,sans-serif;color:#fff;-webkit-text-stroke:2px #173f08;text-shadow:0 4px 0 #173f08;background:linear-gradient(#6fd13a,#2f8a17);border:5px solid #173f08;box-shadow:inset 0 5px 0 #b6f08a,0 7px 0 #173f08;transition:transform .12s cubic-bezier(.3,1.6,.5,1)}
+.olbtn i{font-style:normal;font-size:36px;-webkit-text-stroke:0}
+.olbtn span{transform:translateY(3px)}
+.olbtn.down{transform:scale(.92)}
+.olbtn.off{background:linear-gradient(#a7acb8,#6b707c);border-color:#2a2d35;-webkit-text-stroke-color:#2a2d35;text-shadow:0 4px 0 #2a2d35;box-shadow:inset 0 5px 0 #d8dbe2,0 7px 0 #2a2d35;font-size:34px}
+.olsw{font-family:sans-serif!important;-webkit-text-stroke:0!important;font-size:70px!important}
+.olwl{left:828px;top:140px;transform:translateX(-50%);white-space:nowrap;font:800 28px/1 Baloo,sans-serif;color:#5b9be6;text-shadow:0 2px 0 #1d2a4a}
+/* duel popups */
+.dov{z-index:62}
+.dcard{width:min(620px,88vw);padding:calc(5vh + 20px) 4vw 3.4vh;overflow:visible;display:flex;flex-direction:column;align-items:center;gap:1.2vh}
+.dcard .gribbon{top:-4vh;font-size:min(5.4vh,8.4vw);padding:1.4vh 5vh}
+.gribbon.blue{background:linear-gradient(#5ab4ff,#1f63c9);border-color:#0b2a5c;-webkit-text-stroke-color:#0b2a5c;text-shadow:0 .5vh 0 #0b2a5c;box-shadow:inset 0 .5vh 0 #b9e0ff,0 .7vh 0 #0b2a5c}
+.gribbon.orange{background:linear-gradient(#ffc23a,#e07b0c);border-color:#5a2a04;-webkit-text-stroke-color:#5a2a04;text-shadow:0 .5vh 0 #5a2a04;box-shadow:inset 0 .5vh 0 #ffe7a0,0 .7vh 0 #5a2a04}
+.dcav{width:min(15vh,24vw);height:min(15vh,24vw);object-fit:contain;filter:drop-shadow(0 .6vh 0 #3b1d0b)}
+.dcname{font:400 min(5vh,8vw)/1.05 Luckiest,sans-serif;color:#ffcf2e;-webkit-text-stroke:.25vh #3b1d0b;text-shadow:0 .5vh 0 #3b1d0b;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board p.dctext{margin:0;font:800 min(3.2vh,5.2vw)/1.25 Baloo,sans-serif;color:#fff3dc}
+.board p.dctext.big{font-size:min(3.6vh,5.8vw);margin:1vh 0}
+.board p.dcrule{margin:0;font:700 min(2.3vh,3.8vw)/1.25 Baloo,sans-serif;color:#ffe2a6;opacity:.92}
+.dbar{position:relative;width:100%;height:min(3.6vh,6vw);border-radius:2vh;background:#3b1d0b;border:.4vh solid #2a1406;overflow:hidden;box-shadow:inset 0 .4vh 0 #0006}
+.dbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#ffe066,#f29a1f);border-radius:2vh}
+.dbar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 min(2.5vh,4.2vw)/1 Baloo,sans-serif;color:#fff;text-shadow:0 .25vh 0 #3b1d0b}
+.dbtns{display:flex;gap:3vw;width:100%;margin-top:1vh}
+.dbtn{flex:1;border:0;outline:none;cursor:pointer;padding:1.6vh 1vh;border-radius:2.2vh;font:400 min(4.2vh,6.4vw)/1 Luckiest,sans-serif;color:#fff;-webkit-text-stroke:.25vh #173f08;text-shadow:0 .4vh 0 #173f08;
+ background:linear-gradient(#6fd13a,#2f8a17);border:.5vh solid #173f08;box-shadow:inset 0 .5vh 0 #b6f08a,0 .8vh 0 #173f08;transition:transform .12s cubic-bezier(.3,1.6,.5,1)}
+.dbtn.down{transform:scale(.93)}.dbtn:disabled{filter:grayscale(.6)}
+.dbtn.red{background:linear-gradient(#ff6a4a,#c4220e);border-color:#5a0e04;-webkit-text-stroke-color:#5a0e04;text-shadow:0 .4vh 0 #5a0e04;box-shadow:inset 0 .5vh 0 #ffb19a,0 .8vh 0 #5a0e04}
+.dbtn.blue{background:linear-gradient(#5ab4ff,#1f63c9);border-color:#0b2a5c;-webkit-text-stroke-color:#0b2a5c;text-shadow:0 .4vh 0 #0b2a5c;box-shadow:inset 0 .5vh 0 #b9e0ff,0 .8vh 0 #0b2a5c}
+.drvs{display:flex;align-items:center;justify-content:center;gap:2vw;width:100%}
+.drcol{flex:1;display:flex;flex-direction:column;align-items:center;padding:1.2vh .5vh;border-radius:2vh;background:#0002;border:.35vh solid #0000;min-width:0}
+.drcol.win{background:#ffe0662a;border-color:#ffcf2e;box-shadow:0 0 2.4vh #ffcf2e88}
+.drcol b{font:800 min(3vh,4.8vw)/1.1 Baloo,sans-serif;color:#fff3dc;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drsc{font:400 min(8vh,12vw)/1 Luckiest,sans-serif;color:#ffcf2e;-webkit-text-stroke:.3vh #3b1d0b;text-shadow:0 .6vh 0 #3b1d0b}
+.drcol small{font:700 min(2.2vh,3.6vw)/1 Baloo,sans-serif;color:#ffe2a6}
+.drx{font:400 min(5vh,8vw)/1 Luckiest,sans-serif;color:#ff6a4a;-webkit-text-stroke:.25vh #5a0e04}
+/* duel game: top panel = opponent mirror */
+body.duel #gPauseBtn,body.duel #scrGame .gb3,body.duel #scrGame .badge3,body.duel #gLv,body.duel #gMode{display:none!important}
+#duelTop{position:fixed;left:0;right:0;top:0;height:var(--dtop,36vh);z-index:45;pointer-events:none;opacity:0;transition:opacity .3s}
+#duelTop.on{opacity:1}
+.dtin{position:absolute;inset:0;display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:max(env(safe-area-inset-top),.6vh) 2vw .4vh;
+ background:linear-gradient(#1a2350ee,#0d1230cc);border-bottom:.6vh solid #3b1d0b;box-shadow:0 .4vh 0 #a8652f,0 1.2vh 2vh #000a}
+.dpl{display:flex;align-items:center;gap:1.4vw;height:min(6.2vh,11vw);pointer-events:none}
+.dpl.me{position:fixed;left:0;right:0;top:calc(var(--dtop,36vh) + .9vh);padding:0 2vw;height:min(6vh,10.5vw)}
+.dav{height:100%;filter:drop-shadow(0 .3vh 0 #050b1c)}
+.dnm{display:flex;flex-direction:column;min-width:0;flex:1}
+.dnm b{font:800 min(2.8vh,4.6vw)/1.05 Baloo,sans-serif;color:#f6eadb;text-shadow:0 .3vh 0 #050b1c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dnm small{font:800 min(1.8vh,3vw)/1.1 Baloo,sans-serif;color:#7fd3ff;text-shadow:0 .2vh 0 #050b1c}
+.dpl.me .dnm b{color:#ffe27a}
+.dsc{min-width:2ch;padding:.5vh 1.8vh;border-radius:2vh;text-align:center;font:400 min(4.4vh,7.4vw)/1 Luckiest,sans-serif;color:#fff;-webkit-text-stroke:.2vh #5a0e04;text-shadow:0 .35vh 0 #5a0e04;background:linear-gradient(#ff6a4a,#c4220e);border:.4vh solid #5a0e04;box-shadow:inset 0 .4vh 0 #ffb19a}
+.dpl.me .dsc{-webkit-text-stroke-color:#173f08;text-shadow:0 .35vh 0 #173f08;background:linear-gradient(#6fd13a,#2f8a17);border-color:#173f08;box-shadow:inset 0 .4vh 0 #b6f08a}
+.dsc.pop{animation:dPop .35s cubic-bezier(.3,1.8,.5,1)}
+@keyframes dPop{40%{transform:scale(1.35)}}
+#dGhost{position:relative;min-height:0;margin:.4vh 0;border-radius:1.6vh;overflow:hidden;border:.35vh solid #050b1c;background:#0d1230}
+#dcv{position:absolute;left:0;top:0}
+.dwarn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:.8vh 2vh;border-radius:1.4vh;background:#000a;font:800 min(2.2vh,3.6vw)/1.1 Baloo,sans-serif;color:#ffd36a;white-space:nowrap}
+.dmid{position:absolute;right:2vw;top:calc(max(env(safe-area-inset-top),.6vh) + min(7vh,12vw));display:flex;flex-direction:column;align-items:flex-end;gap:.6vh}
+.dtime{padding:.6vh 1.8vh;border-radius:1.8vh;font:400 min(4.6vh,7.6vw)/1 Luckiest,sans-serif;color:#ffcf2e;-webkit-text-stroke:.22vh #3b1d0b;text-shadow:0 .35vh 0 #3b1d0b;background:linear-gradient(#a8652f,#7a4019);border:.4vh solid #3b1d0b;box-shadow:inset 0 .4vh 0 #e0a061,0 .5vh 0 #2a1406}
+.dtime.low{color:#fff;background:linear-gradient(#ff6a4a,#c4220e);border-color:#5a0e04;animation:dLow .5s ease-in-out infinite alternate}
+@keyframes dLow{to{transform:scale(1.1)}}
+.dquit{pointer-events:auto;width:min(5.6vh,9.4vw);height:min(5.6vh,9.4vw);border-radius:50%;border:.4vh solid #5a0e04;background:linear-gradient(#ff6a4a,#c4220e);color:#fff;font:900 min(3vh,5vw)/1 sans-serif;box-shadow:inset 0 .4vh 0 #ffb19a,0 .5vh 0 #5a0e04;cursor:pointer;outline:none}
+.dmid{order:0}
+#dGhost{grid-row:2}
+.dcount{position:fixed;left:50%;top:calc(var(--dtop,36vh) + (100vh - var(--dtop,36vh))/2);transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none;z-index:47;
+ font:400 min(26vh,40vw)/1 Luckiest,sans-serif;color:#ffcf2e;-webkit-text-stroke:1vh #3b1d0b;text-shadow:0 1.6vh 0 #3b1d0b,0 0 4vh #000}
+.dcount.on{animation:dCnt .9s cubic-bezier(.2,1.4,.4,1) forwards}
+.dcount.go{font-size:min(15vh,22vw);color:#7dff6a;-webkit-text-stroke-color:#0f4a06;text-shadow:0 1.2vh 0 #0f4a06,0 0 4vh #000}
+@keyframes dCnt{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}25%{opacity:1;transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.2)}}
+.dflash{position:fixed;left:50%;top:calc(var(--dtop,36vh) + 9vh);transform:translate(-50%,-1vh);opacity:0;transition:.25s;pointer-events:none;z-index:47;white-space:nowrap;
+ padding:1vh 3vh;border-radius:2vh;font:400 min(3.4vh,5.6vw)/1 Luckiest,sans-serif;color:#fff;-webkit-text-stroke:.15vh #173f08;background:linear-gradient(#6fd13a,#2f8a17);border:.4vh solid #173f08;box-shadow:0 .5vh 0 #173f08}
+.dflash.bad,.dflash.end{background:linear-gradient(#ff6a4a,#c4220e);border-color:#5a0e04;-webkit-text-stroke-color:#5a0e04;box-shadow:0 .5vh 0 #5a0e04}
+.dflash.on{opacity:1;transform:translate(-50%,0)}
+html.en .ol3 .rk3bg{background-image:url(media/en/rank3/online3_bg.webp)}
+#duelInv{z-index:66}#duelQuit{z-index:64}
+body.duel #gstage{background-image:url(media/game/space_bg_duel.webp)}
+html.en body.duel #gstage{background-image:url(media/en/game/space_bg_duel.webp)}
+/* 3.1.0 polish: framed rival panel + own-name strip */
+.dtin{background:linear-gradient(180deg,#0b1030d0,#141b46b8 60%,#0b1030e0),url(media/game/space_bg_duel.webp) 50% 22%/cover;border-bottom:0;
+ box-shadow:inset 0 -.25vh 0 #ffb54a66,0 1.2vh 2vh #000a}
+html.en .dtin{background:linear-gradient(180deg,#0b1030d0,#141b46b8 60%,#0b1030e0),url(media/en/game/space_bg_duel.webp) 50% 22%/cover}
+.dtin::after{content:'';position:absolute;left:0;right:0;bottom:-1.1vh;height:1.4vh;border-radius:.7vh;pointer-events:none;
+ background:linear-gradient(#e9ecf6,#9aa3c4 35%,#5b6386 70%,#2a3150);box-shadow:0 .4vh .8vh #000a,inset 0 -.2vh 0 #1a1f38}
+#dGhost{border:.45vh solid #aab3d6;border-radius:2vh;background:radial-gradient(ellipse at 50% 40%,#1d2a66,#0b1030 75%);
+ box-shadow:inset 0 0 0 .35vh #2a3150,inset 0 0 2.2vh #ffb54a55,0 0 0 .35vh #2a3150,0 .6vh 1.2vh #000b}
+#dGhost::before{content:'';position:absolute;inset:.5vh;border-radius:1.5vh;border:.25vh solid #ffb54a88;box-shadow:0 0 1.2vh #ffb54a66;pointer-events:none;z-index:1}
+.dpl.opp .dav,.dpl.me .dav{background:radial-gradient(circle,#ffffff22,#0000 70%);border-radius:50%}
+.dpl.me{top:calc(var(--dtop,36vh) + 1.2vh);height:min(6.4vh,11.6vw);padding:0 2vw;
+ background:linear-gradient(90deg,#0b1030e6,#141b46cc 70%,#0b103000);border-bottom:.25vh solid #ffb54a55}
+.dnm{justify-content:center;overflow:visible}
+.dnm small{white-space:nowrap;line-height:1.2}
+.dpl.me .dsc{transform:scale(.92)}

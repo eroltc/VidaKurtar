@@ -1,0 +1,41 @@
+=== TR ===
+Uygulama adı: Hayvanları Kurtar
+Kısa açıklama (≤80):
+Vidaları sök, tüpleri boşalt, sevimli hayvanları kurtar! Online düello da var.
+
+Tam açıklama:
+Hayvanları Kurtar, vidalı bulmacaları fizikle birleştiren eğlenceli bir kurtarma oyunu!
+Cam tüplere sıkışmış sevimli hayvanları kurtarmak için doğru vidaları doğru sırayla sök, çubukları düşür, yolu aç.
+
+● Macera Modu: harita üzerinde ilerle, her bölümde yeni bir dost kurtar.
+● Sonsuz Mod: bitmeyen bölümler, artan zorluk ve KOMBO çarpanları.
+● Online Düello: gerçek oyuncularla aynı bulmacada yarış, emoji ile tepki ver.
+● Takım Maçı: arkadaşınla takım kur, 2'ye 2 karşılaş.
+● Turnuvalar ve günlük görev: her gün yeni ödüller.
+● Sıralama: haftalık ve genel listede zirveye çık.
+● Kurtarılanlar Galerisi: kurtardığın tüm hayvanları topla.
+● Bulut yedekleme: ilerlemeni koduyla yeni telefona taşı.
+● Gerçekçi fizik, parlak grafikler, Türkçe ve İngilizce dil desteği.
+
+Reklam yok, satın alma yok – sadece oyun!
+
+=== EN ===
+App name: Save the Animals
+Short description (≤80):
+Unscrew bolts, clear the tubes and rescue cute animals! Online duels included.
+
+Full description:
+Save the Animals is a fun rescue puzzle that mixes screw puzzles with real physics!
+Cute animals are trapped in glass tubes – pull the right screws in the right order, drop the bars and clear the way.
+
+● Adventure Mode: travel across the map and rescue a new friend in every level.
+● Endless Mode: never-ending levels, rising difficulty and COMBO multipliers.
+● Online Duels: race real players on the same puzzle and react with emojis.
+● Team Match: team up with a friend for 2v2 battles.
+● Tournaments and daily challenge: new rewards every day.
+● Leaderboards: climb the weekly and all-time rankings.
+● Rescued Gallery: collect every animal you save.
+● Cloud backup: move your progress to a new phone with a code.
+● Realistic physics, bright graphics, Turkish and English.
+
+No ads, no purchases – just play!

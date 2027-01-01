@@ -1,0 +1,11 @@
+import {mockFb} from './mockfb.mjs';
+import {chromium} from '/workspace/pw/node_modules/playwright-core/index.mjs';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const ctx=await b.newContext({viewport:{width:873,height:393},deviceScaleFactor:1.5});const p=await ctx.newPage();
+const errs=[];p.on('pageerror',e=>errs.push(e.message));await mockFb(p,{});
+await p.addInitScript(()=>localStorage.setItem('vidakurtar_save_v3',JSON.stringify({uid:'t1',name:'Eroltc',lv:6,level:6,set:{sound:false,music:false}})));
+await p.goto('http://127.0.0.1:8765/index.html');await p.waitForTimeout(900);await p.click('#bEndless');await p.waitForTimeout(2500);
+const before=await p.evaluate(()=>{const D=HKGame._dbg();return {vis:getComputedStyle(document.querySelector('#gbShuf')).display,n:document.querySelector('#bsN')?.textContent,cols:D.screws.filter(s=>D.alive.has(s.id)).map(s=>s.color).join()}});
+await p.evaluate(()=>document.querySelector('#gbShuf').click());await p.waitForTimeout(800);
+const after=await p.evaluate(()=>{const D=HKGame._dbg();return {n:document.querySelector('#bsN')?.textContent,cols:D.screws.filter(s=>D.alive.has(s.id)).map(s=>s.color).join()}});
+console.log(JSON.stringify({before,after,changed:before.cols!==after.cols}),errs);await b.close();

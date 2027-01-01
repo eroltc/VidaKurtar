@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Hayvanları Kurtar</title>
+<script src="i18n.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style-en.css">
+<link rel="stylesheet" href="duel.css">
+<link rel="stylesheet" href="extra.css">
+</head><body>
+<div id="boot" aria-hidden="true"></div>
+<div id="stage">
+  <button id="bEndless" class="mb3" aria-label="Sonsuz Mod" style="left:258px;top:1450px;width:554px;height:145px"><img src="media/mb_sonsuz.webp" alt=""><span id="endBest" class="bbadge3">Rekor: Lv 1</span></button>
+  <button id="bPlay" class="mb3" aria-label="Macera Modu" style="left:258px;top:1600px;width:557px;height:142px"><img src="media/mb_macera.webp" alt=""><span id="rekor" class="bbadge3">Lv 1</span></button>
+  <button id="bRank" class="mb3" aria-label="Sıralama" style="left:283px;top:1750px;width:507px;height:140px"><img src="media/mb_sirala.webp" alt=""></button>
+  <button id="bGal" class="mb3" aria-label="Online" style="left:246px;top:1905px;width:580px;height:143px"><img src="media/mb_online.webp" alt=""><span id="galCount" class="bbadge3 onl hidden"></span></button>
+  <button id="bSet" class="mb3" aria-label="Ayarlar" style="left:268px;top:2062px;width:544px;height:138px"><img src="media/mb_ayar.webp" alt=""></button>
+  <button id="bLion" aria-hidden="true" tabindex="-1" style="left:800px;top:1005px;width:235px;height:395px"></button>
+</div>
+
+<button id="bMusic" class="musbtn" aria-label="Müzik aç/kapat" aria-pressed="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="note" d="M26 14 L48 9 V40 a7 7 0 1 1 -4 -6.3 V20 L30 24 V45 a7 7 0 1 1 -4 -6.3 Z"/><path class="slash" d="M12 12 L52 52"/></svg></button>
+<div id="toast"></div>
+
+<section id="pPlay" class="ov hidden"><div class="board">
+  <h2>BAŞLA</h2>
+  <div class="big">🐾</div>
+  <p>Oyun çok yakında!<br>Minikleri kurtarmak için yeni bölümler hazırlanıyor.</p>
+  <button class="wbtn close">Tamam</button>
+</div></section>
+
+<section id="scrGame" class="scr hidden">
+  <div id="gstage" class="pstage"></div>
+  <canvas id="gcv"></canvas>
+  <div id="gui" class="pstage">
+    <button id="gPauseBtn" class="pb3" aria-label="Duraklat" style="left:25px;top:114px;width:168px;height:168px;border-radius:50%"><img src="media/game3/pause.webp" alt=""></button>
+    <div id="gMode" class="gmode3 hidden">SONSUZ</div>
+    <div id="gLv" class="glv3">Lv. 1</div>
+    <button id="gbClear" class="pb3 gb3" aria-label="Temizle" style="left:128px;top:2172px;width:220px;height:218px"><img src="media/game3/b_clear.webp" alt=""></button>
+    <button id="gbShuf" class="pb3 gb3" aria-label="Karıştır" style="left:733px;top:2172px;width:222px;height:218px"><img src="media/game3/b_shuf.webp" alt=""></button>
+    <b id="bcN" class="badge3" style="left:307px;top:2155px">2</b>
+    <b id="bsN" class="badge3" style="left:917px;top:2155px">2</b>
+  </div>
+  <div id="gPause" class="gpanel hidden"><div class="gcard pz">
+    <img class="pzsign" src="media/ui3/sign_pause.webp" alt="DURAKLATILDI">
+    <button id="gpResume" class="gpbtn pzb green" aria-label="Devam"></button>
+    <button id="gpRestart" class="gpbtn pzb blue" aria-label="Yeniden Başla"></button>
+    <button id="gpMenu" class="gpbtn pzb red" aria-label="Ana Menü"></button>
+    <button id="gpMusic" class="gpbtn pzmus"><i class="gnote">♫</i><span>MÜZİK: AÇIK</span></button>
+  </div></div>
+  <div id="gLose" class="gpanel hidden"><div class="gcard">
+    <div class="gribbon red">TÜP DOLDU!</div>
+    <p class="gsub">Aynı renkten 2 vida üst üste gelmedi.<br>Tüpü temizleyip devam edebilirsin.</p>
+    <button id="glClear" class="gpbtn orange">TEMİZLE <span class="gbadge" id="glClearN">2</span></button>
+    <button id="glRetry" class="gpbtn green">TEKRAR DENE</button>
+    <button id="glMenu" class="gpbtn red small">HARİTA</button>
+  </div></div>
+  <div id="gOver" class="gpanel hidden"><div class="gcard">
+    <div class="gribbon red">OYUN BİTTİ</div>
+    <div class="goscore"><small>ULAŞILAN SEVİYE</small><b id="goScore">Lv. 1</b></div>
+    <div class="govida">Sökülen vida: <b id="goVida">0</b></div>
+    <div class="gobest">Rekor: <b id="goBest">Lv. 1</b> <span id="goNew" class="gonew hidden">YENİ REKOR!</span></div>
+    <button id="goRetry" class="gpbtn green">TEKRAR</button>
+    <button id="goMenu" class="gpbtn red">ANA MENÜ</button>
+  </div></div>
+  <div id="gWin" class="gwin3 hidden">
+    <div id="gwStage" class="pstage"><video id="gwVid" src="media/win3/sevinme.mp4" poster="media/win3/first.jpg" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video></div>
+    <div class="gwui">
+      <div class="gwtitle3">KURTARILDI!</div>
+      <div class="gwstars"><i class="gwstar"></i><i class="gwstar"></i><i class="gwstar"></i></div>
+      <div id="gwLv" class="gwsub3">Lv. 1 tamamlandı!</div>
+      <div class="gwbtns3"><button id="gwMap" class="gpbtn blue">HARİTA</button><button id="gwNext" class="gpbtn green big">DEVAM</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="scrMap" class="scr hidden">
+  <div id="mview"><div id="mtrack"></div></div>
+  <button id="mBack" class="mbtn mback" aria-label="Ana menüye dön"><svg viewBox="0 0 40 40"><path d="M25 7L11 20l14 13" fill="none" stroke="#4a2208" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><b>GERİ</b></button>
+  <div class="mhead"><b id="mLv">Lv 1</b></div>
+  <button id="mPlay" class="mbtn mplay"><span>OYNA</span></button>
+</section>
+
+<section id="scrUser" class="scr hidden"><div id="ustage" class="xstage">
+  <div class="ucore">
+    <input id="unInput" type="text" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Örn: Aslan07">
+    <button id="unRefresh" class="un-btn" aria-label="Öneri" style="left:1312px;top:339px;width:104px;height:104px"><img src="media/user/btn_ref.png" alt=""></button>
+    <div id="unStatus" class="un-status idle"><i><svg viewBox="0 0 40 40"><path class="ck" d="M10 21l7 7 13-15"/><path class="xx" d="M13 13l14 14M27 13L13 27"/><circle class="dt" cx="20" cy="20" r="3"/></svg></i><span>BİR AD YAZ VEYA SEÇ</span></div>
+    <button class="un-chip" style="left:646px;top:544px;width:267px;height:70px"><span></span></button>
+    <button class="un-chip" style="left:940px;top:544px;width:231px;height:70px"><span></span></button>
+    <button class="un-chip" style="left:1199px;top:544px;width:250px;height:70px"><span></span></button>
+    <button id="unGo" class="un-btn" aria-label="Seç ve devam et" style="left:714px;top:646px;width:720px;height:140px"><img src="media/user/btn_sec.png" alt=""></button>
+    <button id="unCancel" class="un-btn" aria-label="İptal" style="left:866px;top:770px;width:410px;height:118px"><img src="media/user/btn_iptal.png" alt=""></button>
+  </div>
+</div></section>
+
+<section id="scrRank" class="scr hidden"><div id="rstage" class="pstage rk3">
+  <div class="rk3bg top"></div><div class="rk3bg mid"></div><div class="rk3bg bot"></div>
+  <button id="rkTabAll" class="rk3tab on" style="left:149px;top:396px;width:389px;height:121px"><span>Tüm Zamanlar</span></button>
+  <button id="rkTabWeek" class="rk3tab" style="left:554px;top:391px;width:366px;height:121px"><span>Haftalık</span></button>
+  <div id="rkList"><div id="rkRows"></div></div>
+  <div class="rk3foot">
+    <div id="rkMyRank" class="rk3my">#1</div>
+    <div id="rkMyName" class="rk3myname"></div>
+    <div class="rk3myhint">Senin sıran</div>
+    <div id="rkMyScore" class="rk3myscore">0</div>
+    <button id="rkBack" class="rk3bomb" aria-label="Geri"><i class="spark"></i></button>
+  </div>
+</div></section>
+
+<section id="pGal" class="ov hidden"><div class="board">
+  <h2>KURTARILANLAR GALERİSİ</h2>
+  <div class="big" id="galBig">0/40</div>
+  <p>Galeri çok yakında açılıyor!<br>Kurtardığın hayvanlar burada sergilenecek.</p>
+  <button class="wbtn close">Tamam</button>
+</div></section>
+
+<section id="pSet" class="ov pset3 hidden"><div class="set3board">
+  <img class="set3sign" src="media/ui3/set_sign.webp" alt="AYARLAR">
+  <label class="s3row r0"><span class="s3lbl">Müzik</span><input type="checkbox" id="sMusic"><i class="sw3"></i></label>
+  <label class="s3row r1"><span class="s3lbl">Ses Efektleri</span><input type="checkbox" id="sSound"><i class="sw3"></i></label>
+  <label class="s3row r2"><span class="s3lbl">Titreşim</span><input type="checkbox" id="sVib"><i class="sw3"></i></label>
+  <div class="s3lang" role="group" aria-label="Dil"><button type="button" class="s3lb" data-l="tr" lang="tr">Türkçe</button><button type="button" class="s3lb" data-l="en" lang="en">English</button></div>
+  <p class="ver" id="verTxt"></p>
+  <button class="s3ok close" aria-label="Tamam"></button>
+</div></section>
+
+<section id="pExit" class="ov hidden" style="z-index:55"><div class="board">
+  <h2>ÇIKIŞ</h2>
+  <p>Oyundan çıkmak istiyor musun?<br>Hayvanlar seni bekliyor! 🦁</p>
+  <div class="xbtns"><button class="wbtn alt close">Hayır</button><button class="wbtn" id="exitYes">Çık</button></div>
+</div></section>
+
+<section id="upd" class="updov hidden"><div class="updbox">
+  <div class="updwrap"><img class="updimg" src="media/update_scroll.webp" alt="Yeni güncelleme">
+    <button id="updGo" class="updhot" aria-label="Güncelle"></button>
+    <div id="updBar" class="updbar hidden"><div class="updtrack"><div id="updFill"></div><span id="updPct">%0</span></div><small id="updMsg">İndiriliyor…</small></div>
+    <button id="updX" class="updx" aria-label="Kapat">✕</button></div>
+  <div class="updinfo"><b id="updVer"></b><span id="updNotes"></span><span id="updErr" class="hidden"></span><button id="updLater">Sonra</button></div>
+</div></section>
+
+
+<!-- live: admin message popup -->
+<section id="hkMsg" class="ov hidden" style="z-index:70"><div class="board hk-msgcard">
+  <div class="hk-msg-badge">📩</div>
+  <h2 id="hkMsgFrom">Admin</h2>
+  <p id="hkMsgText"></p>
+  <button id="hkMsgOk" class="wbtn">Tamam</button>
+</div></section>
+
+<!-- live: admin panel (only opens for the verified Eroltc device) -->
+<section id="hkAdmin" class="ov hidden" style="z-index:72"><div class="board tall hk-admin">
+  <h2>YÖNETİCİ PANELİ</h2>
+  <div class="hk-sec">
+    <div class="hk-sec-h"><span>Çevrimiçi oyuncular</span><b id="hkCount">0</b></div>
+    <div id="hkOnline" class="hk-online"><div class="hk-empty">Yükleniyor…</div></div>
+    <div id="hkMsgBox" class="hk-msgbox hidden">
+      <div id="hkMsgTo" class="hk-to"></div>
+      <textarea id="hkMsgInput" maxlength="240" placeholder="Özel mesaj yaz…"></textarea>
+      <div class="hk-rowbtns"><button id="hkMsgSend" class="wbtn small">Gönder</button><button id="hkMsgCancel" class="wbtn alt small">Vazgeç</button></div>
+    </div>
+  </div>
+  <div class="hk-sec">
+    <div class="hk-sec-h"><span>Genel duyuru (kayan yazı)</span></div>
+    <div id="hkAnnState" class="hk-annstate">Yayında duyuru yok</div>
+    <textarea id="hkAnnText" maxlength="240" placeholder="Tüm oyunculara duyuru…"></textarea>
+    <div class="hk-rowbtns">
+      <label class="hk-min">Süre <input id="hkAnnMin" type="number" min="1" max="1440" value="15"> dk</label>
+      <button id="hkAnnPost" class="wbtn small">Yayınla</button>
+      <button id="hkAnnClear" class="wbtn alt small">Temizle</button>
+    </div>
+  </div>
+  <button id="hkAdminClose" class="wbtn alt">Kapat</button>
+</div></section>
+<section id="scrOnline" class="scr hidden"><div id="ostage" class="pstage rk3 ol3">
+  <div class="rk3bg top"></div><div class="rk3bg mid"></div><div class="rk3bg bot"></div>
+  <button id="olTab_pl" class="rk3tab oltab on" style="left:149px;top:396px;width:258px;height:121px"><span>Oyuncular</span></button>
+  <button id="olTab_lb" class="rk3tab oltab" style="left:412px;top:394px;width:258px;height:121px"><span>Sıralama</span></button>
+  <button id="olTab_tr" class="rk3tab oltab" style="left:675px;top:391px;width:258px;height:121px"><span>Turnuva</span></button>
+  <div id="olList" class="rkl"><div id="olRows"></div></div>
+  <div class="rk3foot">
+    <div class="rk3my olsw">⚔</div>
+    <div id="olMyName" class="rk3myname"></div>
+    <div id="olMyHint" class="rk3myhint">0G · 0M · 0B</div>
+    <div id="olMyScore" class="rk3myscore">0</div>
+    <div class="olwl">Haftalık puan</div>
+    <button id="olBack" class="rk3bomb" aria-label="Geri"><i class="spark"></i></button>
+  </div>
+</div></section>
+
+<div id="duelTop" class="hidden"><div class="dtin">
+  <div class="dpl opp"><img id="dOppAv" class="dav" src="media/rank3/av0.webp" alt=""><div class="dnm"><b id="dOppName"></b><small id="dOppLv">Bölüm 1</small></div><div id="dTour" class="dtour hidden"></div><div id="dOppBub" class="dbubhost"></div><div id="dOppScore" class="dsc">0</div></div>
+  <div id="dGhost"><canvas id="dcv"></canvas><div id="dOppWarn" class="dwarn hidden">Rakibin bağlantısı zayıf…</div></div>
+  <div class="dmid"><button id="dQuit" class="dquit" aria-label="Çık">✕</button><div id="dTime" class="dtime">3:00</div></div>
+  <div class="dpl me"><img id="dMyAv" class="dav" src="media/rank3/av0.webp" alt=""><div class="dnm"><b id="dMyName"></b><small id="dMyLv">Bölüm 1</small></div><div id="dMyBub" class="dbubhost"></div><button id="dEmoBtn" class="demo" aria-label="Emoji">😊</button><div id="dMyScore" class="dsc">0</div></div>
+ </div><div id="dEmoTray" class="detray hidden"></div><div id="dCount" class="dcount"></div><div id="dFlash" class="dflash"></div></div>
+
+<div id="duelInv" class="ov dov hidden"><div class="board dcard">
+  <div id="diRib" class="gribbon orange">DÜELLO!</div>
+  <img id="diAv" class="dcav" src="media/rank3/av0.webp" alt=""><div id="diName" class="dcname"></div><p id="diText" class="dctext">seni düelloya çağırıyor!</p>
+  <p class="dcrule">3 dakika · aynı bölümler · en çok vida çifti toplayan kazanır</p>
+  <div class="dbar"><i id="diBar"></i><span id="diSec">20</span></div>
+  <div class="dbtns"><button id="diNo" class="dbtn red">REDDET</button><button id="diYes" class="dbtn green">KABUL ET</button></div>
+</div></div>
+<div id="duelWait" class="ov dov hidden"><div class="board dcard">
+  <div id="dwRib" class="gribbon blue">İSTEK GÖNDERİLDİ</div>
+  <img id="dwAv" class="dcav" src="media/rank3/av0.webp" alt=""><div id="dwName" class="dcname"></div><p class="dctext">yanıt bekleniyor…</p>
+  <div class="dbar"><i id="dwBar"></i><span id="dwSec">20</span></div>
+  <div class="dbtns"><button id="dwCancel" class="dbtn red">İPTAL</button></div>
+</div></div>
+<div id="duelQuit" class="ov dov hidden"><div class="board dcard">
+  <div class="gribbon red">ÇIKILSIN MI?</div>
+  <p class="dctext big">Düellodan çıkarsan rakibin kazanır.</p>
+  <div class="dbtns"><button id="dqYes" class="dbtn red">ÇIK</button><button id="dqNo" class="dbtn green">DEVAM</button></div>
+</div></div>
+<div id="duelRes" class="ov dov hidden"><div class="board dcard res">
+  <div id="drRib" class="gribbon green">KAZANDIN!</div>
+  <p id="drSub" class="dctext"></p>
+  <div class="drvs"><div id="drMyCol" class="drcol"><img id="drMyAv" class="dcav" src="media/rank3/av0.webp" alt=""><b id="drMyName"></b><div id="drMy" class="drsc">0</div><small>vida çifti</small></div>
+   <div class="drx">VS</div>
+   <div id="drOppCol" class="drcol"><img id="drOppAv" class="dcav" src="media/rank3/av0.webp" alt=""><b id="drOppName"></b><div id="drOpp" class="drsc">0</div><small>vida çifti</small></div></div>
+  <div id="drPts" class="drpts"></div>
+  <button id="drFr" class="dbtn pink drfr">♡ ARKADAŞ EKLE</button>
+  <div class="dbtns"><button id="drMenu" class="dbtn blue">MENÜ</button><button id="drRe" class="dbtn green">RÖVANŞ</button></div>
+</div></div>
+
+<button id="bProf" class="cbtn3 prof" aria-label="Profil"><img id="profAv" src="media/rank3/av0.webp" alt=""><span class="ccar">🥕 <b id="profCar">0</b></span><i id="profDot" class="cdot hidden"></i></button>
+<button id="bDaily" class="cbtn3 daily" aria-label="Günlük Görev"><span class="cal"><span class="calt"><i></i><i></i></span><b id="calD">1</b></span><span class="clab">Günlük</span><i id="dailyDot" class="cdot"></i></button>
+<div id="hkBanner" class="hkban hidden"><img id="bnImg" src="media/rank3/av0.webp" alt=""><div class="bntx"><b id="bnTitle"></b><small id="bnSub"></small></div><button id="bnAct" class="dbtn green bnact hidden"></button></div>
+
+<section id="scrProfile" class="scr hidden"><div id="pfstage" class="pstage rk3 pf3">
+  <div class="rk3bg top"></div><div class="rk3bg mid"></div><div class="rk3bg bot"></div>
+  <button id="pfTabSt" class="rk3tab on" style="left:149px;top:396px;width:389px;height:121px"><span>İstatistik</span></button>
+  <button id="pfTabCol" class="rk3tab" style="left:554px;top:391px;width:366px;height:121px"><span>Koleksiyon</span></button>
+  <div id="pfList" class="rkl"><div id="pfRows"></div></div>
+  <div class="rk3foot">
+    <img id="pfAv" class="pfav" src="media/rank3/av0.webp" alt="">
+    <div id="pfName" class="rk3myname"></div>
+    <div class="rk3myhint"><span id="pfBadge" class="hidden">🏆 </span><span>Profilin</span></div>
+    <div id="pfCar" class="rk3myscore">0</div>
+    <div class="olwl">🥕 Havuç</div>
+    <button id="pfBack" class="rk3bomb" aria-label="Geri"><i class="spark"></i></button>
+  </div>
+</div></section>
+
+<div id="pDaily" class="ov dov hidden"><div class="board dcard dyc">
+  <div class="gribbon orange">GÜNLÜK GÖREV</div>
+  <div id="dyDate" class="dydate"></div>
+  <p class="dctext">Herkes için aynı özel bölüm. Bitir, havuçları kap!</p>
+  <div class="dyrew"><span class="dycar">🥕</span><b id="dyRew">+20</b></div>
+  <div id="dyDots" class="dydots"></div>
+  <div id="dyStreak" class="dystreak"></div>
+  <div id="dyDone" class="dydone hidden">✓ Bugünkü görev tamamlandı!</div>
+  <div id="dyLeft" class="dyleft"></div>
+  <div class="dbtns"><button id="dyClose" class="dbtn blue">KAPAT</button><button id="dyPlay" class="dbtn green">OYNA</button></div>
+</div></div>
+<div id="pDailyWin" class="ov dov hidden" style="z-index:66"><div class="board dcard dyc">
+  <div class="gribbon green">GÖREV TAMAM!</div>
+  <div class="dyrew big"><span class="dycar">🥕</span><b id="dwRew">+0</b></div>
+  <div id="dwStreak" class="dystreak"></div>
+  <p id="dwTomorrow" class="dctext"></p>
+  <p id="dwTotal" class="dcrule"></p>
+  <div class="dbtns"><button id="dwMenu" class="dbtn green">MENÜ</button></div>
+</div></div>
+<script>HKI18N.apply()</script>
+<script src="assets-config.js"></script>
+<script src="lib/firebase-app-compat.js"></script>
+<script src="lib/firebase-database-compat.js"></script>
+<script src="lb-config.js"></script>
+<script src="screens.js"></script>
+<script src="menu.js"></script>
+<script src="level.js"></script>
+<script src="map-config.js"></script>
+<script src="map.js"></script>
+<script src="rank.js"></script>
+<script src="lib/planck.min.js"></script>
+<script src="phys3.js"></script>
+<script src="levels-fallback.js" async></script>
+<script src="game3.js"></script>
+<script src="user.js"></script>
+<script src="update.js"></script>
+<script src="hk-live.js"></script>
+<script src="extra.js"></script>
+<script src="duel.js"></script>
+</body></html>

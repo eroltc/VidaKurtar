@@ -1,0 +1,21 @@
+import {chromium} from '/workspace/pw/node_modules/playwright-core/index.mjs';
+import {mockFb} from './mockfb.mjs';
+const LANG=process.argv[2]||'tr',RATE=+(process.argv[3]||6);
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});let bad=0;
+const ctx=await b.newContext({viewport:{width:412,height:915},deviceScaleFactor:2,isMobile:true,hasTouch:true});
+await ctx.route(u=>new URL(u).hostname!=='127.0.0.1',r=>{bad++;r.abort()});const p=await ctx.newPage();await mockFb(p,{});
+await p.addInitScript(l=>{window.HK_LIVE={base:'http://127.0.0.1:27310'};localStorage.setItem('hk_lang',l);localStorage.setItem('vidakurtar_save_v3',JSON.stringify({uid:'u352',name:'Ayşe',lv:20,level:20,carrots:100,set:{sound:false,music:false,vib:false}}))},LANG);
+await p.goto('http://127.0.0.1:27309/index.html');await p.waitForTimeout(6000);await p.evaluate(()=>document.querySelector('#hkBanner')?.classList.add('hidden'));
+const cdp=await ctx.newCDPSession(p);await cdp.send('Performance.enable');await cdp.send('Emulation.setCPUThrottlingRate',{rate:RATE});
+const met=async()=>Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value]));
+async function measure(name,ms){const a=await met();const fr=await p.evaluate(ms=>new Promise(res=>{const t=[];let l=performance.now();const f=n=>{t.push(n-l);l=n;if(t.length<9999&&n-t[0]<1e9&&performance.now()-st<ms)requestAnimationFrame(f);else res(t)};const st=performance.now();requestAnimationFrame(f)}),ms);const z=await met();
+ fr.shift();fr.sort((x,y)=>x-y);const q=k=>fr[Math.floor(fr.length*k)]|0;
+ return {name,frames:fr.length,p50:q(.5),p95:q(.95),long50:fr.filter(x=>x>50).length,taskMs:Math.round((z.TaskDuration-a.TaskDuration)*1000),style:z.RecalcStyleCount-a.RecalcStyleCount,layout:z.LayoutCount-a.LayoutCount,scripts:Math.round((z.ScriptDuration-a.ScriptDuration)*1000)}}
+const R=[];R.push(await measure('menu-idle',4000));
+await p.evaluate(()=>document.querySelector('#bPlay').click());await p.waitForTimeout(2500);R.push(await measure('map-open',4000));
+const t0=Date.now();await p.evaluate(()=>new Promise(r=>{try{HKMap.close()}catch(e){document.querySelector('#bPlay')}requestAnimationFrame(()=>requestAnimationFrame(r))}));R.push({name:'map-back-2frames-ms',v:Date.now()-t0});await p.waitForTimeout(1500);
+await p.evaluate(()=>document.querySelector('#bGal').click());await p.waitForTimeout(3000);R.push(await measure('online-open',4000));
+await p.evaluate(()=>HKDuel.closeOnline());await p.waitForTimeout(1500);R.push(await measure('menu-after-online',4000));
+await p.evaluate(()=>HKGame.start(5));await p.waitForTimeout(4000);R.push(await measure('game-idle',4000));
+R.push(await p.evaluate(()=>({name:'fetches-10s-sample',n:performance.getEntriesByType('resource').filter(e=>e.name.includes(':27310')).length})));
+console.log(JSON.stringify(R));console.log('NONLOCAL',bad);await b.close();

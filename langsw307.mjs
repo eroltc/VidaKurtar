@@ -1,0 +1,14 @@
+import {mockFb} from '/workspace/vida-kurtar/mockfb.mjs';
+import {chromium} from '/workspace/pw/node_modules/playwright-core/index.mjs';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const ctx=await b.newContext({viewport:{width:412,height:915},isMobile:true,hasTouch:true,locale:'tr-TR'});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await mockFb(p,{});
+await p.goto('http://127.0.0.1:8765/index.html');await p.waitForTimeout(2500);
+const r=[];const st=async()=>r.push(await p.evaluate(()=>({lang:HKI18N.lang,ls:localStorage.hk_lang,title:document.title,on:[...document.querySelectorAll('.s3lb.on')].map(e=>e.dataset.l).join()})));
+await st();
+await p.evaluate(()=>document.querySelector('#bSet').click());await p.waitForTimeout(400);
+await p.tap('.s3lb[data-l=en]');await p.waitForTimeout(3000);await st();
+await p.evaluate(()=>document.querySelector('#bSet').click());await p.waitForTimeout(400);
+await p.tap('.s3lb[data-l=tr]');await p.waitForTimeout(3000);await st();
+await p.reload();await p.waitForTimeout(2500);await st();
+console.log(JSON.stringify(r),errs);await b.close();

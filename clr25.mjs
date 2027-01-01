@@ -1,0 +1,12 @@
+import {mockFb} from './mockfb.mjs';
+import {chromium} from '/workspace/dchat-130-stage/node_modules/playwright-core/index.mjs';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await (await b.newContext({viewport:{width:1200,height:540},deviceScaleFactor:2})).newPage();
+p.on('pageerror',e=>console.log('ERR',e.message));await mockFb(p,{});
+await p.addInitScript(()=>localStorage.setItem('vidakurtar_save_v3',JSON.stringify({uid:'t1',name:'Eroltc',level:6,set:{sound:false}})));
+await p.goto('http://127.0.0.1:8765/index.html');await p.waitForTimeout(800);
+await p.evaluate(()=>HKGame.start(6));await p.waitForTimeout(1500);
+await p.evaluate(async()=>{const D=HKGame._dbg();const sl=m=>new Promise(r=>setTimeout(r,m));
+ for(const id of D.L.plan){const s=D.screws[id];if(!D.alive.has(id))continue;let g=0;while(D.covered(s)&&g++<20)await sl(100);D.tap(s);
+  for(let i=0;i<60;i++){await sl(15);const v=D.vt.find(v=>v.dead);if(v&&performance.now()-v.dead>40)return;}}});
+await p.screenshot({path:'/workspace/vida-kurtar/v25-clear.png',clip:{x:380,y:250,width:440,height:290}});await b.close();

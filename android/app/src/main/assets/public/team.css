@@ -1,0 +1,65 @@
+/* 3.4.0 Takım Düellosu (2v2) */
+.tmcard{display:flex;align-items:center;gap:22px;margin:10px 18px 18px;padding:22px 26px;border-radius:34px;background:linear-gradient(#ffcf5a,#f29a1e);border:7px solid #3b1d0b;box-shadow:inset 0 7px 0 #ffe9a8,0 10px 0 #3b1d0b;cursor:pointer}
+.tmcard .tmic{font-size:84px;line-height:1;filter:drop-shadow(0 5px 0 #3b1d0b)}
+.tmcard .tmtx{flex:1;min-width:0;display:flex;flex-direction:column}
+.tmcard b{font:400 60px/1 Luckiest,sans-serif;color:#fff;-webkit-text-stroke:3px #3b1d0b;text-shadow:0 6px 0 #3b1d0b}
+.tmcard small{font:800 34px/1.15 Baloo,sans-serif;color:#5a2a08}
+.tmcard .tmgo{font:400 44px/1 Luckiest,sans-serif;color:#fff;-webkit-text-stroke:2px #173f08;padding:18px 26px;border-radius:26px;background:linear-gradient(#6fd13a,#2f8a17);border:5px solid #173f08;box-shadow:inset 0 5px 0 #b6f08a,0 6px 0 #173f08}
+.tmslots{display:flex;gap:2vw;width:100%;align-items:stretch}
+.tmslot{flex:1;display:flex;flex-direction:column;align-items:center;padding:1vh .6vh;border-radius:2vh;background:#0002;border:.35vh dashed #ffe2a666;min-width:0}
+.tmslot.full{border-style:solid;border-color:#ffcf2e;background:#ffe0662a}
+.tmslot img{width:min(10vh,17vw);height:min(10vh,17vw);object-fit:contain;filter:drop-shadow(0 .5vh 0 #3b1d0b)}
+.tmslot b{font:800 min(2.7vh,4.4vw)/1.1 Baloo,sans-serif;color:#fff3dc;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tmslot small{font:700 min(1.9vh,3.2vw)/1.1 Baloo,sans-serif;color:#ffe2a6}
+.tmslot .tmq{font:400 min(8vh,13vw)/min(10vh,17vw) Luckiest,sans-serif;color:#ffe2a688}
+.tmplus{align-self:center;font:400 min(5vh,8vw)/1 Luckiest,sans-serif;color:#ffcf2e;-webkit-text-stroke:.2vh #3b1d0b}
+.tmfl{width:100%;max-height:26vh;overflow-y:auto;display:flex;flex-direction:column;gap:.8vh}
+.tmfr{display:flex;align-items:center;gap:1.4vh;padding:.7vh 1.2vh;border-radius:1.6vh;background:#0003}
+.tmfr img{width:min(6vh,10vw);height:min(6vh,10vw);object-fit:contain}
+.tmfr b{flex:1;min-width:0;font:800 min(2.6vh,4.2vw)/1.1 Baloo,sans-serif;color:#fff3dc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tmfr .dbtn{flex:0 0 auto;padding:1vh 1.6vh;font-size:min(2.6vh,4.2vw);border-radius:1.5vh}
+.tmfr.off{opacity:.55}
+.tmhd{font:800 min(2.3vh,3.8vw)/1.1 Baloo,sans-serif;color:#ffe2a6;align-self:flex-start}
+.tmsrch{display:flex;align-items:center;gap:1.2vh;font:800 min(2.8vh,4.6vw)/1.2 Baloo,sans-serif;color:#fff3dc}
+.tmsrch i{width:min(3.4vh,5.6vw);height:min(3.4vh,5.6vw);border-radius:50%;border:.5vh solid #ffcf2e;border-top-color:transparent;animation:tmSpin .8s linear infinite}
+@keyframes tmSpin{to{transform:rotate(360deg)}}
+.tmx{position:absolute;right:-1.4vh;top:-1.4vh}
+.tmstat{font:700 min(2vh,3.4vw)/1.2 Baloo,sans-serif;color:#ffe2a6}
+/* match: 4 quadrants (rivals on top, me bottom-left, teammate bottom-right) */
+#tmTop{position:fixed;inset:0;z-index:45;pointer-events:none;opacity:0;transition:opacity .3s}
+#tmTop.on{opacity:1}
+.tmopp{position:absolute;left:0;right:0;top:0;height:var(--tmt,46vh);display:grid;grid-template-columns:1fr 1fr;gap:1.2vw;padding:max(env(safe-area-inset-top),.6vh) 1.6vw .6vh;
+ background:linear-gradient(#3a1530ee,#200c22cc);border-bottom:.6vh solid #3b1d0b;box-shadow:0 .4vh 0 #a8652f,0 1.2vh 2vh #000a}
+.tmq4{position:relative;display:grid;grid-template-rows:auto 1fr;min-height:0;min-width:0}
+.tmq4 .dpl{height:min(5vh,9vw);gap:1vw}
+.tmq4 .dnm b{font-size:min(2.3vh,3.8vw)}
+.tmq4 .dsc{padding:.3vh 1.2vh;font-size:min(3.4vh,5.6vw)}
+.tmgh{position:relative;min-height:0;margin-top:.4vh;border-radius:1.4vh;overflow:hidden;border:.35vh solid #050b1c;background:#0d1230}
+.tmgh canvas{position:absolute;left:0;top:0}
+.tmgh .tmleft{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000a;font:800 min(2.2vh,3.6vw)/1.1 Baloo,sans-serif;color:#ffd36a;text-align:center}
+.tmbar{position:absolute;left:0;right:0;top:var(--tmt,46vh);height:min(7.2vh,13vw);display:flex;align-items:center;justify-content:center;gap:1.6vw;padding:0 2vw;
+ background:linear-gradient(#a8652f,#7a4019);border-bottom:.5vh solid #3b1d0b;box-shadow:inset 0 .4vh 0 #e0a061}
+.tmtot{display:flex;align-items:center;gap:1vw;font:400 min(3vh,5vw)/1 Luckiest,sans-serif;color:#fff;-webkit-text-stroke:.15vh #3b1d0b;text-shadow:0 .3vh 0 #3b1d0b;white-space:nowrap}
+.tmtot .dsc{font-size:min(3.8vh,6.4vw);padding:.3vh 1.4vh}
+.tmtot.us .dsc{-webkit-text-stroke-color:#173f08;text-shadow:0 .35vh 0 #173f08;background:linear-gradient(#6fd13a,#2f8a17);border-color:#173f08;box-shadow:inset 0 .4vh 0 #b6f08a}
+.tmbar .dtime{font-size:min(3.8vh,6.4vw);padding:.4vh 1.4vh}
+.tmbar .dquit{position:absolute;right:1.6vw;width:min(5vh,8.6vw);height:min(5vh,8.6vw)}
+.tmme{position:absolute;left:0;width:50%;top:calc(var(--tmt,46vh) + min(7.2vh,13vw));height:min(4.6vh,8vw);padding:0 1.6vw}
+.tmme .dnm b{color:#ffe27a;font-size:min(2.3vh,3.8vw)}
+.tmmate{position:absolute;right:0;width:50%;top:calc(var(--tmt,46vh) + min(7.2vh,13vw));bottom:0;padding:.4vh 1.6vw 1vh;display:grid;grid-template-rows:auto 1fr;border-left:.5vh solid #3b1d0b;background:#0b102888}
+.tmmate .dpl{height:min(4.6vh,8vw);gap:1vw}
+.tmmate .dnm b{color:#9fe8ff;font-size:min(2.3vh,3.8vw)}
+.tmmate .dsc{padding:.3vh 1.2vh;font-size:min(3.2vh,5.4vw);-webkit-text-stroke-color:#0b2a5c;text-shadow:0 .35vh 0 #0b2a5c;background:linear-gradient(#5ab4ff,#1f63c9);border-color:#0b2a5c;box-shadow:inset 0 .4vh 0 #b9e0ff}
+.tmme .dsc{padding:.3vh 1.2vh;font-size:min(3.2vh,5.4vw);-webkit-text-stroke-color:#173f08;text-shadow:0 .35vh 0 #173f08;background:linear-gradient(#6fd13a,#2f8a17);border-color:#173f08;box-shadow:inset 0 .4vh 0 #b6f08a}
+#tmTop .dcount{left:25%;top:calc(var(--tmt,46vh) + (100vh - var(--tmt,46vh))/2);font-size:min(18vh,26vw)}
+#tmTop .dcount.go{font-size:min(10vh,15vw)}
+#tmTop .dflash{left:25%;top:calc(var(--tmt,46vh) + 13vh);font-size:min(2.6vh,4.2vw);padding:.8vh 2vh}
+/* results */
+.tmres .drvs{align-items:stretch}
+.tmres .drcol{gap:.4vh}
+.tmres .tmmem{display:flex;align-items:center;gap:.8vh;width:100%;font:800 min(2.2vh,3.6vw)/1.1 Baloo,sans-serif;color:#fff3dc}
+.tmres .tmmem img{width:min(5vh,8.4vw);height:min(5vh,8.4vw);object-fit:contain}
+.tmres .tmmem span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.tmres .tmmem em{font:400 min(2.8vh,4.6vw)/1 Luckiest,sans-serif;font-style:normal;color:#ffcf2e;-webkit-text-stroke:.12vh #3b1d0b}
+.tmres .tmlab{font:400 min(3vh,5vw)/1 Luckiest,sans-serif;color:#fff;-webkit-text-stroke:.15vh #3b1d0b}
+.tmme .dpl{height:100%}

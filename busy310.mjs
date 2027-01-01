@@ -1,0 +1,20 @@
+import {mockFb} from './mockfb.mjs';
+import {chromium} from '/workspace/pw/node_modules/playwright-core/index.mjs';
+const LANG=process.argv[2]||'tr',VW=+(process.argv[3]||412),VH=+(process.argv[4]||915),TAG=process.argv[5]||LANG;
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
+const errs=[],bad=[];
+async function mk(uid,name){const ctx=await b.newContext({viewport:{width:VW,height:VH},deviceScaleFactor:2,isMobile:VW<700,hasTouch:true});
+ await ctx.route(u=>{const h=new URL(u).hostname;if(h!=='127.0.0.1'){bad.push(u);return true}return false},r=>r.abort());
+ const p=await ctx.newPage();p.on('pageerror',e=>errs.push(name+': '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/net::ERR|Failed to load/.test(m.text()))errs.push(name+' console: '+m.text())});await mockFb(p,{});
+ await p.addInitScript(([uid,name,lang])=>{window.HK_LIVE={base:'http://127.0.0.1:27310'};localStorage.setItem('hk_lang',lang);localStorage.setItem('vidakurtar_save_v3',JSON.stringify({uid,name,lv:12,level:12,set:{sound:false,music:false,vib:false}}))},[uid,name,LANG]);
+ await p.goto('http://127.0.0.1:27309/index.html');return {ctx,p}}
+const T=Date.now()%1e6;const A=await mk('ba'+T,'Ayşe'),B=await mk('bb'+T,'Mehmet');const W=(p,ms)=>p.waitForTimeout(ms);await W(A.p,3500);const R={};
+await A.p.click('#bGal',{force:true});await W(A.p,3500);await A.p.click('.olbtn',{force:true});await W(B.p,3200);await B.p.click('#diYes',{force:true});await W(A.p,2000);
+const C=await mk('bc'+T,'Zeynep');await W(C.p,3500);await C.p.click('#bGal',{force:true});await W(C.p,4000);
+R.cList=await C.p.evaluate(()=>[...document.querySelectorAll('.olrow')].map(r=>r.querySelector('b').textContent+':'+r.querySelector('.olbtn span').textContent));
+await C.p.screenshot({path:'www/shots/v310-tr-7-busy.png'});
+await C.p.click('.olbtn',{force:true});await W(C.p,800);R.cToast=await C.p.evaluate(()=>document.querySelector('#toast').textContent);
+await W(A.p,3000);await A.p.click('#dQuit',{force:true});await W(A.p,500);await A.p.screenshot({path:'www/shots/v310-tr-8-quit.png'});await A.p.click('#dqYes',{force:true});await W(A.p,2500);
+R.aRes=await A.p.evaluate(()=>[document.querySelector('#drRib').textContent,document.querySelector('#drSub').textContent,JSON.stringify([__HK.save.duelW,__HK.save.duelL])]);
+R.bRes=await B.p.evaluate(()=>[document.querySelector('#drRib').textContent,document.querySelector('#drSub').textContent,!document.querySelector('#duelRes').classList.contains('hidden')]);
+console.log(JSON.stringify(R));console.log('ERRS',errs);console.log('NONLOCAL',bad.length);await b.close();

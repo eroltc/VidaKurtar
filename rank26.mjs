@@ -1,0 +1,12 @@
+import {mockFb} from './mockfb.mjs';
+import {chromium} from '/workspace/dchat-130-stage/node_modules/playwright-core/index.mjs';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const seed={name:'Eroltc',uid:'testuid1',maxLv:11,lv:11,screws:1504,endBest:212,wk:'X',wscrews:0,set:{sound:false,music:false}};
+const fake={};const names=['Agi','Yilmaz','levo','levoli','Fatma','hayat','ulu','Yaman','Deniz','Kerem'];const sc=[9735,7272,6493,3631,2676,2085,2025,1908,1200,900];const lv=[18,7,9,4,7,9,16,4,3,2];const eb=[340,0,288,96,180,57,410,0,22,130];
+names.forEach((n,i)=>fake['u'+i]={name:n,score:0,hk:{lv:lv[i],sc:sc[i],wk:'__WK__',ws:Math.round(sc[i]/(i%3+2)),wl:lv[i],eb:eb[i]}});
+const ctx=await b.newContext({viewport:{width:873,height:393},deviceScaleFactor:2.75});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await mockFb(p,fake);await p.addInitScript(([s])=>{localStorage.setItem('vidakurtar_save_v3',JSON.stringify(s))},[seed]);
+await p.goto('http://127.0.0.1:8765/index.html');await p.waitForTimeout(800);
+await p.click('#bRank');await p.waitForTimeout(1200);await p.screenshot({path:'/workspace/vida-kurtar/v26-siralama.png'});
+await p.click('#rkTabAll');await p.waitForTimeout(600);await p.screenshot({path:'/workspace/vida-kurtar/v26-siralama-macera.png'});await p.click('#rkTabWeek');await p.waitForTimeout(600);await p.screenshot({path:'/tmp/vk26/rw.png'});
+console.log(errs);await b.close();

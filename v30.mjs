@@ -1,0 +1,12 @@
+import {mockFb} from './mockfb.mjs';
+import {chromium} from '/workspace/pw/node_modules/playwright-core/index.mjs';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
+const ctx=await b.newContext({viewport:{width:412,height:915},deviceScaleFactor:2.625,isMobile:true,hasTouch:true});const p=await ctx.newPage();
+const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});await mockFb(p,{});
+await p.addInitScript(()=>localStorage.setItem('vidakurtar_save_v3',JSON.stringify({uid:'t1',name:'Eroltc',lv:6,level:6,endLv:4,rescued:new Array(12).fill(0).map((_,i)=>'x'+i),set:{sound:false,music:false}})));
+await p.goto('http://127.0.0.1:8765/index.html');await p.waitForTimeout(1500);
+await p.screenshot({path:'shots/v30-menu.png'});
+await p.click('#bEndless');await p.waitForTimeout(2500);
+await p.screenshot({path:'shots/v30-oyun.png'});
+const info=await p.evaluate(()=>{const D=HKGame._dbg();return {plates:D.board&&D.board.plates.length,screws:D.board&&D.board.screws.length,exposed:D.board&&D.board.exposed().length,fit:D.fit}});
+console.log(JSON.stringify(info),errs);await b.close();

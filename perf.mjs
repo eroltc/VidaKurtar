@@ -1,0 +1,10 @@
+import {chromium} from '/workspace/node_modules/playwright-core/index.mjs';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await b.newPage({viewport:{width:400,height:860},deviceScaleFactor:2.75});
+await p.route('**/lb-config.js',r=>r.fulfill({body:"window.VK_LB={provider:'none'}",contentType:'text/javascript'}));
+await p.goto('file:///workspace/vida-kurtar/www/index.html');await p.evaluate(()=>localStorage.setItem('vidakurtar_save_v3',JSON.stringify({name:'Erol',best:6576})));await p.reload();await p.waitForTimeout(800);
+await p.evaluate(()=>{__VK.startGame();__VK.G.cleared=36});await p.waitForTimeout(1000);
+const c=await p.context().newCDPSession(p);await c.send('Emulation.setCPUThrottlingRate',{rate:4});
+const tap=setInterval(()=>p.evaluate(()=>{const V=__VK,G=V.G,st=G.L;if(G.over)return;const bc=st.boxes.filter(Boolean).map(b=>b.ci);const acc=G.screws.filter(s=>s.state==='board'&&V.accessible(G,st,s));const s=acc.find(s=>bc.includes(s.ci))||acc[0];if(s)V.tapScrew(s)}).catch(()=>{}),350);
+const r=await p.evaluate(()=>new Promise(res=>{const a=[];let l=performance.now();function f(n){a.push(n-l);l=n;if(a.length<60)requestAnimationFrame(f);else{a.sort((x,y)=>x-y);res({avg:(a.reduce((x,y)=>x+y)/a.length).toFixed(1),p50:a[30].toFixed(1),p95:a[57].toFixed(1)})}}requestAnimationFrame(f)}));
+clearInterval(tap);console.log(JSON.stringify(r));await b.close();

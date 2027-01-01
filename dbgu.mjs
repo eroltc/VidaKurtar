@@ -1,0 +1,10 @@
+import {mockFb} from './mockfb.mjs';
+import {chromium} from '/workspace/dchat-130-stage/node_modules/playwright-core/index.mjs';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await (await b.newContext({viewport:{width:1200,height:540}})).newPage();
+p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>console.log('C',m.text()));
+await mockFb(p,{u1:{name:'Aslan07',score:0,hk:{lv:3,sc:200,wk:'x',ws:0}}});
+await p.addInitScript(()=>localStorage.setItem('vidakurtar_save_v3',JSON.stringify({uid:'t1'})));
+await p.goto('http://127.0.0.1:8765/index.html');await p.waitForTimeout(800);
+console.log(await p.evaluate(async()=>{try{return [typeof firebase.database, await HKRank.taken('Aslan07'), await HKRank.names()]}catch(e){return 'E '+e.message}}));
+await b.close();

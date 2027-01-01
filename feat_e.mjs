@@ -1,0 +1,10 @@
+import {mk,W,sh,tap,play,hideBan,b,errs,bad,T,TAG} from './feat320.mjs';
+const R={};
+const A=await mk('la'+T,'Ayşe'),B=await mk('lb'+T,'Mehmet'),C=await mk('lc'+T,'Zeynep');await W(A,4000);for(const p of [A,B,C])await hideBan(p);
+await tap(A,'#bGal');await W(A,3000);await tap(A,'.olrow:has-text("Mehmet") .olbtn');await W(B,3300);await tap(B,'#diYes');await W(A,6000);
+await Promise.all([play(A,6),play(B,4)]);
+await tap(C,'#bGal');await W(C,3500);R.live=await C.p.evaluate(()=>HKDuel._live().length);await sh(C,'20-live-list');
+await tap(C,'.lvrow');await W(C,800);await Promise.all([play(A,6),play(B,6),W(C,2500)]);await sh(C,'21-spectate');
+R.watchSc=await C.p.evaluate(()=>[document.querySelector('#wScA').textContent,document.querySelector('#wScB').textContent,document.querySelector('#wTime').textContent]);
+await W(A,1500);R.viewersSeenByPlayer=await A.p.evaluate(()=>document.querySelector('#dView').textContent);await sh(A,'22-player-viewers');
+console.log(JSON.stringify(R));console.log("ERRS",errs);console.log("NONLOCAL",bad.length);await b.close();

@@ -1,0 +1,138 @@
+[
+ {
+  "name": "tr cold Sonsuz26",
+  "ms": 457,
+  "lv": "∞ Lv. 26",
+  "fb": true,
+  "screws": 126,
+  "prep": 0
+ },
+ {
+  "name": "tr retry(after loss) Sonsuz",
+  "ms": 86,
+  "lv": "∞ Lv. 26",
+  "fb": true,
+  "screws": 126,
+  "prep": 0
+ },
+ {
+  "name": "tr next Sonsuz27",
+  "ms": 206,
+  "lv": "∞ Lv. 27",
+  "fb": true,
+  "screws": 130,
+  "prep": 0
+ },
+ {
+  "name": "tr next Sonsuz28 (immediate)",
+  "ms": 82,
+  "lv": "∞ Lv. 28",
+  "fb": true,
+  "screws": 134,
+  "prep": 0
+ },
+ {
+  "name": "tr errs",
+  "errs": []
+ },
+ {
+  "name": "tr reopen Sonsuz",
+  "ms": 353,
+  "lv": "∞ Lv. 28",
+  "fb": true,
+  "screws": 134,
+  "prep": 0
+ },
+ {
+  "name": "tr cold Macera30",
+  "ms": 338,
+  "lv": "Lv. 30",
+  "fb": true,
+  "screws": 66,
+  "prep": 0
+ },
+ {
+  "name": "tr next Macera31",
+  "ms": 99,
+  "lv": "Lv. 31",
+  "fb": true,
+  "screws": 68,
+  "prep": 0
+ },
+ {
+  "name": "tr retry Macera31",
+  "ms": 24,
+  "lv": "Lv. 31",
+  "fb": true,
+  "screws": 68,
+  "prep": 0
+ },
+ {
+  "name": "en cold Sonsuz26",
+  "ms": 333,
+  "lv": "∞ Lv. 26",
+  "fb": false,
+  "screws": 126,
+  "prep": 0
+ },
+ {
+  "name": "en retry(after loss) Sonsuz",
+  "ms": 112,
+  "lv": "∞ Lv. 26",
+  "fb": false,
+  "screws": 126,
+  "prep": 0
+ },
+ {
+  "name": "en next Sonsuz27",
+  "ms": 95,
+  "lv": "∞ Lv. 27",
+  "fb": true,
+  "screws": 130,
+  "prep": 0
+ },
+ {
+  "name": "en next Sonsuz28 (immediate)",
+  "ms": 68,
+  "lv": "∞ Lv. 28",
+  "fb": true,
+  "screws": 134,
+  "prep": 0
+ },
+ {
+  "name": "en errs",
+  "errs": []
+ },
+ {
+  "name": "en reopen Sonsuz",
+  "ms": 264,
+  "lv": "∞ Lv. 28",
+  "fb": true,
+  "screws": 134,
+  "prep": 0
+ },
+ {
+  "name": "en cold Macera30",
+  "ms": 266,
+  "lv": "Lv. 30",
+  "fb": true,
+  "screws": 66,
+  "prep": 0
+ },
+ {
+  "name": "en next Macera31",
+  "ms": 104,
+  "lv": "Lv. 31",
+  "fb": true,
+  "screws": 68,
+  "prep": 0
+ },
+ {
+  "name": "en retry Macera31",
+  "ms": 8,
+  "lv": "Lv. 31",
+  "fb": true,
+  "screws": 68,
+  "prep": 0
+ }
+]

@@ -1,0 +1,10 @@
+import {chromium} from '/workspace/node_modules/playwright-core/index.mjs';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await b.newPage({viewport:{width:400,height:820}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+const u='file:///workspace/vida-kurtar/www/index.html';await p.goto(u);
+await p.evaluate(()=>{const k='vidakurtar_save_v3';const s=JSON.parse(localStorage.getItem(k)||'{}');s.name='Eroltc';localStorage.setItem(k,JSON.stringify(s))});
+await p.goto(u);await p.waitForTimeout(2500);
+const r1=await p.evaluate(()=>({fb:!!(window.VKO&&VKO.db),lb:__VK.LB.enabled(),adm:!document.querySelector('#mAdmin').classList.contains('hidden')}));
+console.log(r1,errs,await p.evaluate(()=>__VKI.save.name));console.log(await p.evaluate(()=>{const r=document.querySelector('#mAdmin').getBoundingClientRect();const e=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return [r.x,r.y,r.width,r.height,e&&(e.id||e.className)]}));await p.evaluate(()=>document.querySelector('#mAdmin').click());await p.fill('#apwIn','Vk-057lPe-Kqh421-uaRflE');await p.evaluate(()=>document.querySelector('#apwOk').click());await p.waitForTimeout(800);
+const r2=await p.evaluate(()=>!document.querySelector('#admin').classList.contains('hidden'));
+await p.screenshot({path:'admin.png'});console.log(r1,r2,errs.slice(0,5));await b.close();

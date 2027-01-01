@@ -1,0 +1,22 @@
+import {mockFb} from './mockfb.mjs';
+import {chromium} from '/workspace/pw/node_modules/playwright-core/index.mjs';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const ctx=await b.newContext({viewport:{width:412,height:915},deviceScaleFactor:1.5,isMobile:true,hasTouch:true});const p=await ctx.newPage();
+const errs=[];p.on('pageerror',e=>errs.push(e.message));await mockFb(p,{});
+await p.addInitScript(()=>localStorage.setItem('vidakurtar_save_v3',JSON.stringify({uid:'t1',name:'Eroltc',lv:6,level:6,endLv:3,set:{sound:false,music:false}})));
+await p.goto('http://127.0.0.1:8765/index.html');await p.waitForTimeout(1200);
+const sh=async n=>{await p.waitForTimeout(700);await p.screenshot({path:'shots/s30-'+n+'.png'})};
+await p.click('#bRank');await sh('rank');await p.evaluate(()=>HKRank.close&&HKRank.close());await p.waitForTimeout(500);
+await p.evaluate(()=>HKUser&&HKUser.open({}));await sh('user');await p.evaluate(()=>HKUser.close());await p.waitForTimeout(500);
+await p.click('#bPlay');await sh('map');await p.evaluate(()=>HKMap.close());await p.waitForTimeout(500);
+await p.click('#bSet');await sh('settings');await p.evaluate(()=>__HK.closeAll());
+await p.click('#bGal');await sh('gallery');await p.evaluate(()=>__HK.closeAll());
+await p.evaluate(()=>HKUpdate.check('test_manifest.json'));await sh('update');await p.evaluate(()=>HKUpdate.back());await p.waitForTimeout(400);
+await p.evaluate(()=>HKGame.start(3));await p.waitForTimeout(2200);await p.click('#gPauseBtn');await sh('pause');await p.click('#gpResume');await p.waitForTimeout(400);
+// force a lose: tap exposed screws in a bad order
+const lose=async()=>{for(let i=0;i<30;i++){const r=await p.evaluate(()=>{const D=HKGame._dbg();if(D.over)return 'over';const ex=D.board.exposed();const top=D.tube[D.tube.length-1];const s=ex.find(s=>s.color!==top&&!D.tube.includes(s.color))||ex.find(s=>s.color!==top);if(!s)return 'none';D.tap(s.id);return 'ok'});if(r!=='ok')break;await p.waitForTimeout(260)}await p.waitForTimeout(1600)};
+await lose();await sh('lose');
+await p.evaluate(()=>{document.querySelector('#glMenu').click()});await p.waitForTimeout(800);
+await p.evaluate(()=>{HKMap.isOpen()&&HKMap.close()});await p.waitForTimeout(400);
+await p.evaluate(()=>HKGame.startEndless());await p.waitForTimeout(2500);await lose();await sh('over');
+console.log('errs',errs);await b.close();

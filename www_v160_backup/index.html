@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Vida Kurtar</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="c"></canvas><input type="file" id="avIn" accept="image/*" style="display:none">
+<div id="hud" class="hidden">
+  <button id="btnPause" class="iconbtn">❚❚</button>
+  <div class="hudmid">
+    <div id="lvlTitle">BÖLÜM 1</div><div id="limits"></div>
+    <div class="pbar"><div id="pfill"></div><span id="ptext">%0</span></div>
+  </div>
+  <div id="rescueChip" class="chip">🐰</div>
+</div>
+<div id="jokers" class="hidden">
+  <button class="joker" data-j="clear"><span class="ji">🧹</span><span class="jl">Temizle</span><b class="jc">3</b></button>
+  <button class="joker" data-j="shuffle"><span class="ji">🔀</span><span class="jl">Karıştır</span><b class="jc">3</b></button>
+  <button class="joker" data-j="slot"><span class="ji">➕</span><span class="jl">Ekstra Slot</span><b class="jc">3</b></button>
+</div>
+<div id="toast"></div>
+<section id="apw" class="screen dim hidden" style="z-index:45"><div class="panel"><h2>Yönetici</h2><p class="sub">Şifreni gir</p><input id="apwIn" type="password" class="namein" autocomplete="off"><div id="apwErr" class="nameerr"></div><button id="apwOk" class="btn primary">Giriş</button><button id="apwNo" class="btn">Vazgeç</button></div></section>
+<section id="admin" class="screen dim hidden" style="z-index:30"><div class="panel tall"><h2>Yönetici Paneli</h2><p class="sub" id="aCount">Bağlanıyor…</p><div id="aList" class="alist"></div><button id="aBc" class="btn primary">📢 Herkese Mesaj</button><button id="aBack" class="btn">Geri</button></div></section>
+<section id="awatch" class="screen dim hidden" style="z-index:31"><div class="panel tall"><h2 id="awName">İzle</h2><p class="sub" id="awInfo">Bekleniyor…</p><div class="awbox"><img id="awImg" alt=""></div><button id="awMsg" class="btn">💬 Mesaj</button><button id="awBack" class="btn">Geri</button></div></section>
+<section id="achat" class="screen dim hidden" style="z-index:32"><div class="panel tall"><h2 id="acName">Mesaj</h2><div id="acList" class="aclist"></div><div class="acrow"><input id="acIn" class="namein" maxlength="200" placeholder="Mesaj yaz…"><button id="acSend" class="btn primary">Gönder</button></div><button id="acBack" class="btn">Geri</button></div></section>
+<div id="pmsg" class="pmsg hidden"><div class="pmh">📩 <b id="pmFrom">Yönetici</b></div><div id="pmText" class="pmt"></div><div class="acrow"><input id="pmIn" class="namein" maxlength="200" placeholder="Cevap yaz…"><button id="pmSend" class="btn primary">Gönder</button></div><button id="pmClose" class="btn">Kapat</button></div>
+
+
+<section id="menu" class="screen">
+  <div class="mwrap">
+    <img class="mart" src="img/menu.jpg" alt="">
+    <img id="mflash" class="mart flash" src="img/menu.jpg" alt="">
+    <canvas id="mfx"></canvas>
+    <div class="mglow g1"></div><div class="mglow g2"></div><div class="mglow g3"></div><div class="mglow g4"></div>
+    <span id="mLvl" class="mlvl">Rekor: 0</span><span class="mskor">Sıralama</span>
+    <span id="mGal" class="mgal">0/40</span>
+    <button id="mAdmin" class="zone zadm hidden" aria-label="Yönetici"></button>
+    <button id="mPlay" class="zone z1" aria-label="Başla"></button>
+    <button id="mLevels" class="zone z2" aria-label="Bölümler"></button>
+    <button id="mGallery" class="zone z3" aria-label="Galeri"></button>
+    <button id="mSettings" class="zone z4" aria-label="Ayarlar"></button>
+  </div>
+  <div class="ver">v1.6.0</div>
+</section>
+
+<section id="levels" class="screen hidden">
+  <div class="panel tall">
+    <h2>Sıralama</h2>
+    <div class="tabs"><button class="tab on" data-t="world">🌐 Dünya</button><button class="tab" data-t="local">📱 Benim</button></div>
+    <div id="myRank" class="myrank"></div>
+    <div id="scoreList" class="slist"></div>
+    <button class="btn back">Geri</button>
+  </div>
+</section>
+
+<section id="gallery" class="screen hidden">
+  <div class="panel tall">
+    <h2>Kurtarılanlar Galerisi</h2>
+    <p class="sub" id="galSub"></p>
+    <div id="galGrid" class="galgrid"></div>
+    <button class="btn back">Geri</button>
+  </div>
+</section>
+
+<section id="settings" class="screen hidden">
+  <div class="panel">
+    <h2>Ayarlar</h2>
+    <label class="tog"><span>Ses Efektleri</span><input type="checkbox" id="sSound"><i></i></label>
+    <label class="tog"><span>Müzik</span><input type="checkbox" id="sMusic"><i></i></label>
+    <label class="tog"><span>Titreşim</span><input type="checkbox" id="sVib"><i></i></label>
+    <label class="tog"><span>Parçacık Efektleri</span><input type="checkbox" id="sFx"><i></i></label>
+    <div class="tog"><span style="display:flex;align-items:center;gap:10px"><canvas class="avimg" width="96" height="96" style="width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 2px #ffd76a"></canvas>Profil Fotoğrafı</span><button id="sAvBtn" class="mini">Seç</button></div>
+    <div class="tog"><span>Kullanıcı: <b id="sName">-</b></span><button id="sNameBtn" class="mini">Değiştir</button></div>
+    <button id="sReset" class="btn danger">İlerlemeyi Sıfırla</button>
+    <button class="btn back">Geri</button>
+  </div>
+</section>
+
+<section id="pause" class="screen dim hidden">
+  <div class="panel">
+    <h2>Duraklatıldı</h2>
+    <button id="pResume" class="btn primary">Devam Et</button>
+    <button id="pRestart" class="btn">Yeniden Başla</button>
+    <button id="pMenu" class="btn">Ana Menü</button>
+  </div>
+</section>
+
+<section id="win" class="screen dim hidden">
+  <div class="panel winpanel">
+    <div class="ribbon">BÖLÜM TAMAM!</div>
+    <div class="stars"><i></i><i></i><i></i></div>
+    <div class="cage"><div class="animal" id="winAnimal"></div><div class="bars"></div></div>
+    <h3 id="winName">Pamuk kurtarıldı!</h3>
+    <p class="sub" id="winBonus"></p>
+    <button id="wNext" class="btn primary">Sonraki Bölüm</button>
+    <button id="wMenu" class="btn">Ana Menü</button>
+  </div>
+</section>
+
+<section id="lose" class="screen dim hidden">
+  <div class="panel gopanel">
+    <div id="newRec" class="newrec hidden">★ YENİ REKOR! ★</div>
+    <h2 id="loseTitle">Tepsi Doldu!</h2>
+    <div class="golabel">SKOR</div>
+    <div id="goScore" class="goscore">0</div>
+    <div id="goBest" class="gobest">Rekor: 0</div>
+    <p id="goStats" class="sub"></p>
+    <button id="lRetry" class="btn primary">Tekrar Oyna</button>
+    <button id="lContinue" class="btn">🧹 Temizle ile Devam Et</button>
+    <button id="lMenu" class="btn">Ana Menü</button>
+  </div>
+</section>
+<section id="namescr" class="screen hidden">
+  <div class="panel">
+    <h2>Kullanıcı Adın</h2>
+    <p class="sub">Dünya sıralamasında bu isimle görüneceksin.</p>
+    <input id="nameIn" class="namein" maxlength="16" autocomplete="off" spellcheck="false" placeholder="3-16 karakter">
+    <div id="nameErr" class="nameerr"></div>
+    <button id="nameOk" class="btn primary">Kaydet</button>
+    <button id="nameCancel" class="btn">Vazgeç</button>
+  </div>
+</section>
+<section id="upd" class="screen dim hidden" style="z-index:40">
+  <div class="panel">
+    <h2>Yeni Güncelleme</h2>
+    <p class="sub" id="updVer"></p>
+    <div id="updNotes" class="sub" style="text-align:left;white-space:pre-line;max-height:30vh;overflow:auto"></div>
+    <div class="pbar" id="updBar" style="display:none;margin:10px 0"><div id="updFill" style="height:100%;width:0;background:linear-gradient(#fff6b0,#ffc531 50%,#e07b10)"></div><span id="updPct" style="position:absolute;inset:0;font-size:11px;font-weight:900;line-height:16px;text-align:center">%0</span></div>
+    <button id="updGo" class="btn primary">Güncelle</button>
+    <button id="updLater" class="btn">Sonra</button>
+  </div>
+</section>
+<script src="lib/firebase-app-compat.js"></script>
+<script src="lib/firebase-database-compat.js"></script>
+<script src="lb-config.js"></script>
+<script src="game.js"></script>
+<script src="update.js"></script>
+<script src="online.js"></script>
+</body></html>

@@ -1,0 +1,10 @@
+import {mockFb} from './mockfb.mjs';
+import {chromium} from '/workspace/dchat-130-stage/node_modules/playwright-core/index.mjs';
+const lv=+(process.argv[2]||1),W=+(process.argv[3]||1200),Hh=+(process.argv[4]||540),out=process.argv[5];
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await (await b.newContext({viewport:{width:W,height:Hh},deviceScaleFactor:2})).newPage();
+p.on('pageerror',e=>console.log('ERR',e.message));await mockFb(p,{});
+await p.addInitScript(l=>localStorage.setItem('vidakurtar_save_v3',JSON.stringify({uid:'t1',name:'Eroltc',lv:l})),lv);
+await p.goto('http://127.0.0.1:8765/index.html');await p.waitForTimeout(600);
+await p.evaluate(l=>HKGame.start(l),lv);await p.waitForTimeout(1500);
+await p.screenshot({path:out});await b.close();
